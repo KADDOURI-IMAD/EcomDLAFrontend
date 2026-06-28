@@ -1,0 +1,7 @@
+<h1>Checkout</h1>
+<form class="form" (ngSubmit)="submit()">
+  <input required [(ngModel)]="customerName" name="customerName" placeholder="Full name">
+  <input required [(ngModel)]="email" name="email" type="email" placeholder="Email">
+  <textarea required [(ngModel)]="address" name="address" placeholder="Address"></textarea>
+  <button [disabled]="!items.length">Confirm Order</button>
+</form>

@@ -1,0 +1,5 @@
+<a routerLink="/">← Back</a>
+<section class="detail" *ngIf="product">
+  <img [src]="product.thumbnail" [alt]="product.title">
+  <div><h1>{{ product.title }}</h1><p>{{ product.description }}</p><p>Category: {{ product.category }}</p><p>Rating: {{ product.rating }} / Stock: {{ product.stock }}</p><h2>{{ product.price | currency }}</h2><button (click)="add()">Add to Cart</button></div>
+</section>

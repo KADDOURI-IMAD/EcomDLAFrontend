@@ -1,0 +1,11 @@
+<h1>Your Cart</h1>
+<div *ngIf="items$ | async as items">
+  <p *ngIf="items.length === 0">Cart is empty.</p>
+  <div class="cart-row" *ngFor="let i of items">
+    <img [src]="i.thumbnail"><b>{{ i.title }}</b><span>{{ i.price | currency }}</span>
+    <input type="number" min="0" [value]="i.quantity" (change)="cart.update(i.productId, +$any($event.target).value)">
+    <strong>{{ i.price * i.quantity | currency }}</strong>
+  </div>
+  <h2 *ngIf="items.length">Total: {{ total(items) | currency }}</h2>
+  <a *ngIf="items.length" routerLink="/checkout" class="btn">Checkout</a>
+</div>

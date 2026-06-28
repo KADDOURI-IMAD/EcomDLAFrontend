@@ -1,0 +1,5 @@
+<h1>Orders</h1>
+<div class="order" *ngFor="let o of orders">
+  <h3>Order #{{ o.id }} - {{ o.status }}</h3><p>{{ o.customerName }} | {{ o.email }}</p><b>Total: {{ o.total | currency }}</b>
+  <ul><li *ngFor="let i of o.items">{{ i.title }} × {{ i.quantity }}</li></ul>
+</div>
